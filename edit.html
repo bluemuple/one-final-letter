@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Edit the letter together — One final letter</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="wiki">
+<header class="top">
+  <div class="wrap">
+    <h1>Edit the letter together</h1>
+    <p class="wk-status" id="status" role="status"></p>
+    <div class="wk-bar">
+      <a class="btn primary" href="index.html">Sign the letter</a>
+      <button type="button" class="btn" id="open-history">History</button>
+      <span class="wk-me" id="me" hidden>Editing as <strong id="me-name"></strong> · <button type="button" class="linklike" id="me-change">change</button></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="setup-note" class="card" hidden>
+    <h2>Not connected yet</h2>
+    <p>This page is not connected to its database yet. The organiser needs to fill in <code>assets/config.js</code>.</p>
+  </div>
+  <div id="load-error" class="card" hidden>
+    <h2 id="load-error-title">Could not load the letter</h2>
+    <p id="load-error-text">Please check your connection and reload. If it keeps happening, contact the organiser.</p>
+  </div>
+
+  <article class="card wk-paper" id="paper" hidden aria-label="The letter, section by section">
+    <section class="wk-to" id="to" data-id="0" aria-labelledby="to-title">
+      <div class="wk-to-head">
+        <div class="wk-to-main"><h2 class="wk-k" id="to-title">To</h2><p class="wk-to-sum" id="to-sum"></p></div>
+        <button type="button" class="wb-note" id="to-note" aria-expanded="false" aria-label="Comments on the list of recipients"><span class="wb-note-n" hidden></span></button>
+      </div>
+      <div class="wb-meta to-meta"><span class="wb-who" id="to-who"></span><button type="button" class="linklike wb-cbtn" id="to-cbtn" hidden>Add a comment</button><button type="button" class="linklike wb-hist" id="to-hist" aria-label="History of the list of recipients">History</button></div>
+      <div class="wb-thread" hidden></div>
+      <div id="to-groups"></div>
+    </section>
+    <section class="wk-subject" id="subject" aria-labelledby="sj-title">
+      <div class="sj-view">
+        <div class="sj-main"><h2 class="wk-k" id="sj-title">Subject</h2><p class="sj-text" id="sj-text"></p></div>
+        <button type="button" class="sj-edit" id="sj-edit" aria-label="Edit the subject line" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>
+      </div>
+      <p class="sj-meta" id="sj-meta" hidden></p>
+    </section>
+    <div class="wb-add wb-add-top" id="add-top" hidden><button type="button" class="wb-addbtn" aria-label="Add a new section at the very top of the letter"><span class="wb-addplus" aria-hidden="true">+</span><span class="wb-addtxt">Add a section</span></button></div>
+    <div id="blocks"></div>
+    <div id="signed-by" class="signed-by wk-signed"></div>
+    <div class="drop-line" id="drop-line" hidden></div>
+  </article>
+  <p class="hint wk-live" id="live" aria-live="off"></p>
+
+  <section class="card wk-limit" id="limit-card" hidden aria-labelledby="lm-title">
+    <h2 id="lm-title">Length of the letter</h2>
+    <p class="lm-count" id="lm-count"></p>
+    <div class="lm-bar" aria-hidden="true"><span id="lm-fill"></span></div>
+    <p class="hint" id="lm-hint">Spaces count. Line breaks and the * marks do not.</p>
+    <form id="lm-form" class="lm-form" novalidate hidden>
+      <label for="lm-input">Limit, in characters</label>
+      <div class="lm-row"><input id="lm-input" type="text" inputmode="numeric" pattern="[0-9,]*" maxlength="7" autocomplete="off" aria-describedby="lm-hint lm-err"><button type="submit" class="btn" id="lm-save">Change the limit</button></div>
+      <p class="error" id="lm-err" role="alert" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>This page is organised by UC students. It is not an official page of the University of Canterbury or the Teaching Council of Aotearoa New Zealand.</p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Organiser admin — One final letter</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Organiser admin</h1>
+    <p class="hint">One final letter — private page. <a href="index.html">Open the public page</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="login" class="card">
+    <h2>Log in</h2>
+    <form id="login-form">
+      <div class="field">
+        <label for="secret">Admin secret</label>
+        <input type="password" id="secret" autocomplete="current-password">
+      </div>
+      <p class="error" id="login-err" role="alert" hidden></p>
+      <div class="actions"><button class="btn primary" type="submit">Log in</button></div>
+    </form>
+    <p class="hint">This is the secret you set in STEP 1 of <code>supabase/setup.sql</code> for this site. It is checked by the database, never stored in this site.</p>
+  </section>
+
+  <div id="admin" hidden>
+    <nav class="admin-nav" aria-label="Sections">
+      <a href="#sec-wording">1 · Wording</a>
+      <a href="#sec-fields">2 · Form</a>
+      <a href="#sec-comments">3 · Comments</a>
+      <a href="#sec-reports">4 · Final letter</a>
+      <button type="button" class="linklike" id="logout">Log out</button>
+    </nav>
+
+    <section class="card" id="sec-wording">
+      <h2>1. Wording</h2>
+      <details class="panel" open>
+        <summary>Title and introduction</summary>
+        <p class="hint">Plain text only. Blank lines separate paragraphs; lines starting with “1.” or “- ” become lists. Anything else, including HTML, is shown exactly as typed.</p>
+        <div class="field"><label for="w-title">Title</label><input id="w-title" type="text" maxlength="200"></div>
+        <div class="field"><label for="w-intro">Introduction</label><textarea id="w-intro" rows="6"></textarea></div>
+        <div class="preview"><div class="preview-label">Preview</div><h3 id="pv-title"></h3><div id="pv-intro"></div></div>
+        <div class="actions"><button type="button" class="btn primary" id="save-intro">Save</button></div>
+      </details>
+      <details class="panel" open id="letter-panel">
+        <summary>The letter — <span class="v" id="letter-v"></span></summary>
+        <fieldset class="radios">
+          <legend>Shared editing page</legend>
+          <p class="hint">Students can change the wording of each section and move the sections up or down on the <a href="edit.html" target="_blank" rel="noopener">shared editing page</a>. Every change is kept in its history and can be restored there. <span id="wiki-stats"></span></p>
+          <label class="check"><input type="radio" name="wk" value="open"><span>Open to everyone with the link (closes by itself when signatures close)</span></label>
+          <label class="check"><input type="radio" name="wk" value="locked"><span>Locked: only you can change the letter, in the box below</span></label>
+          <div class="actions"><button type="button" class="btn" id="save-wiki">Save</button></div>
+        </fieldset>
+        <fieldset class="radios">
+          <legend>Length, subject line and recipients</legend>
+          <p class="hint" id="len-stats"></p>
+          <p class="hint">The subject line and the list of recipients, with the ticks that say who gets the letter, are edited on the <a href="edit.html" target="_blank" rel="noopener">shared editing page</a> while it is open. Nothing is sent from this site: the final letter has a button that copies the addresses for your own email.</p>
+          <div class="field">
+            <label for="w-limit">Longest the letter may be, in characters</label>
+            <input id="w-limit" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="w-limit-hint">
+            <p class="hint" id="w-limit-hint">Spaces count; line breaks and the * marks do not. Students can change this number at the bottom of the shared editing page. It cannot be lower than the length of the letter.</p>
+          </div>
+          <div class="field">
+            <label for="w-domain">Email domain for the list of recipients</label>
+            <input id="w-domain" type="text" maxlength="100" placeholder="canterbury.ac.nz" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="w-domain-hint">
+            <p class="hint" id="w-domain-hint">Only addresses that end in @ and exactly this domain are accepted in the list, for example name@canterbury.ac.nz. Leave the box blank to accept any address.</p>
+          </div>
+          <div class="actions"><button type="button" class="btn" id="save-len">Save</button></div>
+        </fieldset>
+        <div class="field"><label for="w-letter">The letter</label><textarea id="w-letter" rows="24"></textarea>
+          <p class="hint">A blank line separates the sections; their order here is the order everyone sees. Each line inside a section is a paragraph. Put *one star* on each side for italics and **two stars** for bold.</p>
+          <p class="hint">This box shows the letter as it was when you opened or last reloaded this page. If students have edited it or moved a section since, saving here is refused so that their changes are not overwritten.</p></div>
+        <div class="preview"><div class="preview-label">Preview — <span id="pv-sections"></span></div><div class="letter" id="pv-letter"></div></div>
+        <div class="actions"><button type="button" class="btn primary" id="save-letter">Save…</button></div>
+      </details>
+    </section>
+
+    <section class="card" id="sec-fields">
+      <h2>2. Form</h2>
+      <p class="hint">Full name and the signature are always required. A field set to Off disappears from the form, the privacy notice and the final letter.</p>
+      <div class="tbl-wrap"><table class="modes" id="modes"></table></div>
+      <div class="field">
+        <label for="f-deadline">Closing time (NZ time)</label>
+        <div class="row"><input type="datetime-local" id="f-deadline" step="60"><button type="button" class="btn" id="f-deadline-clear">No closing time</button></div>
+        <p class="hint" id="f-deadline-now"></p>
+      </div>
+      <div class="field">
+        <label for="f-senddate">When the letter will be sent (shown on the thank-you screen)</label>
+        <input type="text" id="f-senddate" maxlength="100" placeholder="e.g. on Monday 21 December">
+        <p class="hint">It completes the sentence “The organiser will send it …”. Leave blank to say “soon”.</p>
+      </div>
+      <fieldset class="radios">
+        <legend>Names under the letter on the public pages</legend>
+        <p class="hint">In the final letter that you send, every name and signature always follows directly under the last section. This setting is only about the website, which anyone with the link can read.</p>
+        <label class="check"><input type="radio" name="np" value="off"><span>Show only how many students have signed</span></label>
+        <label class="check"><input type="radio" name="np" value="on"><span>Let each person choose: a tick box “Also show my name under the letter on this page” appears on the form<br><small class="hint" id="np-count"></small></span></label>
+      </fieldset>
+      <div class="actions"><button type="button" class="btn primary" id="save-fields">Save</button></div>
+    </section>
+
+    <section class="card" id="sec-comments">
+      <h2>3. Comments</h2>
+      <fieldset class="radios">
+        <legend>Comments on the public page</legend>
+        <label class="check"><input type="radio" name="cm" value="off"><span>Off</span></label>
+        <label class="check"><input type="radio" name="cm" value="approve"><span>On, publish after my approval</span></label>
+        <label class="check"><input type="radio" name="cm" value="immediate"><span>On, publish immediately</span></label>
+      </fieldset>
+      <fieldset class="radios">
+        <legend>Include approved comments after the final letter</legend>
+        <label class="check"><input type="radio" name="cr" value="yes"><span>Yes</span></label>
+        <label class="check"><input type="radio" name="cr" value="no"><span>No</span></label>
+      </fieldset>
+      <div class="actions"><button type="button" class="btn primary" id="save-comments">Save</button></div>
+      <h3>Comments received (<span id="c-count">0</span>)</h3>
+      <p class="hint">Names are visible only here. Delete removes the text from the database for good.</p>
+      <ul class="c-list" id="c-list"></ul>
+    </section>
+
+    <section class="card" id="sec-reports">
+      <h2>4. Final letter</h2>
+      <div id="r-summary"></div>
+      <div class="actions">
+        <a class="btn primary" href="report.html" target="_blank" rel="opener">Open the final letter (text, names and signatures)</a>
+      </div>
+      <p class="hint">It opens in a new tab and reuses this login. The names and signatures follow directly under the last section of the letter. It follows edits, moves and new signatures by itself. In the browser’s print dialog choose “Save as PDF”, A4, and untick headers and footers.</p>
+      <p id="r-table" class="hint"></p>
+      <h3>Recent changes</h3>
+      <ul class="hist" id="hist"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap"><p>This page is organised by UC students. It is not an official page of the University of Canterbury or the Teaching Council of Aotearoa New Zealand.</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
