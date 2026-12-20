@@ -102,12 +102,6 @@
     if (head._h !== html) { head._h = html; head.innerHTML = html; }
     head.hidden = !html;
     $('#copy-emails').hidden = !all.length;
-    // for the organiser only (not printed): how many names on the list are not ticked
-    var rest = all.length - chosen().length, note = $('#to-note');
-    var text = !all.length ? '' : !groups.length ? 'No name is ticked on the list of recipients yet, so the letter has no “To” lines.'
-      : rest ? rest + ' more ' + (rest === 1 ? 'name on the list is' : 'names on the list are') + ' not ticked and ' + (rest === 1 ? 'is' : 'are') + ' left out here.' : '';
-    if (note.textContent !== text) note.textContent = text;
-    note.hidden = !text;
   }
   // The addresses go to the clipboard, ready for the "To" box of an email. Nothing is sent from here.
   function copyEmails() {
